@@ -28,14 +28,8 @@ Conference
 
 
 ## How to run   
-먼저, 의존성 패키지를 설치하세요   
-```bash
-# install numpy and others
-
-python3 -m virtualenv venv
-source ./venv/bin/activate
-pip3 install -r requirements.txt
-```   
+Python 표준 라이브러리만 사용하므로 따로 설치할 패키지가 없습니다.   
+저장소 최상위 폴더에서 아래 명령으로 실행하세요.
 
 ## Encryption
 ```bash
@@ -74,7 +68,7 @@ This is Key!
 
 ## Decryption
 ```bash
-python3 Decryption.py
+python3 decryption.py
 ```
 
 ```bash
@@ -135,6 +129,22 @@ This is Key!
 
 ## 동작 환경
 Python 3.8 이상이 설치된 환경
+
+
+## 테스트
+```bash
+python3 -m unittest
+```
+v1.1로 만든 암호문과 지금 코드의 결과가 같은지, 복호화하면 평문이 돌아오는지 확인합니다.
+
+
+## 파일 구성
+| 파일 | 역할 |
+|---|---|
+| `encryption.py` / `decryption.py` | 실행 파일 (입력을 받아 암호화·복호화 결과 출력) |
+| `cipher.py` | 블록 나누기·패딩, 키 생성, 라운드(비트 전치 + XOR) |
+| `hexadoku.py` | 키로 박스를 만들고 헥사도쿠 표를 채움, 라운드마다 표 이동 |
+| `tests/` | 테스트 |
 
 
 ## 알고리즘 설명
